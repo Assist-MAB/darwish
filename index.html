@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DARWISH — Metal Packaging Since 1949</title>
+<meta name="description" content="Successors of Darwish & El-Sayed Moustafa Factory — industrial tin can manufacturing in Alexandria, Egypt since 1949. Round cans 65–165 mm and rectangular ½L & 1L.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>try{if(localStorage.getItem('dw-lang')==='ar')document.documentElement.classList.add('dw-ar');}catch(e){}</script>
+<style>
+:root{--forest:#1E3B2F;--deep:#142921;--sage:#A9C7A1;--mint:#DCEAD6;--paper:#F4F6EF;--tin:#B9BFB9;--ink:#182420;--gold:#8FA98A;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-weight:300;overflow-x:clip;}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.05;text-wrap:balance;}
+a{color:inherit;}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(20px,5vw,48px);}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;}
+/* language switch */
+.La{display:none;}
+html.dw-ar .Le{display:none;}
+html.dw-ar .La{display:inline;}
+html.dw-ar body{direction:rtl;}
+html.dw-ar .mono{letter-spacing:.05em;}
+html.dw-ar h1,html.dw-ar h2,html.dw-ar h3{line-height:1.25;}
+
+/* header */
+header{position:fixed;inset-inline:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(20px,4vw,44px);transition:background .25s,box-shadow .25s;}
+header.solid{background:rgba(20,41,33,.94);box-shadow:0 1px 0 rgba(255,255,255,.08);}
+.lockup{display:flex;align-items:center;gap:12px;color:var(--mint);text-decoration:none;}
+.lockup .box{border:1.6px solid var(--sage);border-radius:8px;padding:7px 16px 6px;text-align:center;line-height:1;}
+.lockup .box b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.15rem;letter-spacing:.34em;display:block;padding-inline-start:.34em;}
+.lockup .box span{font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.3em;color:var(--sage);display:block;margin-top:3px;padding-inline-start:.3em;}
+nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,26px);}
+nav a{color:var(--mint);text-decoration:none;font-size:.82rem;font-weight:400;letter-spacing:.06em;opacity:.85;}
+nav a:hover{opacity:1;color:#fff;}
+.langbtn{border:1px solid rgba(220,234,214,.45);background:transparent;color:var(--mint);font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s;}
+.langbtn:hover{background:var(--mint);color:var(--forest);}
+@media(max-width:720px){nav a.hideS{display:none;}}
+
+/* hero */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;background:var(--deep) url('img/hero-line.jpg') center 40%/cover no-repeat;}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,41,33,.55) 0%,rgba(20,41,33,.25) 45%,rgba(20,41,33,.88) 100%);}
+.heroin{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,7vh,80px);color:var(--paper);}
+.heroin .mono{color:var(--sage);margin-bottom:16px;display:block;}
+.hero h1{font-size:clamp(2.6rem,7.5vw,5.6rem);color:var(--paper);max-width:14ch;}
+.hero h1 i{font-style:italic;color:var(--sage);}
+.herorow{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-top:20px;}
+.hero p.lede{max-width:52ch;font-size:clamp(.98rem,1.4vw,1.12rem);color:rgba(244,246,239,.85);}
+.cta{flex:0 0 auto;display:inline-block;background:var(--mint);color:var(--forest);text-decoration:none;font-weight:500;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;padding:16px 34px;border-radius:2px;transition:background .2s,transform .2s;}
+.cta:hover{background:#fff;transform:translateY(-2px);}
+.cta:active{transform:scale(.97);}
+
+/* fact strip */
+.strip{background:var(--forest);color:var(--mint);}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:26px;padding-bottom:26px;}
+.strip b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.9rem;display:block;line-height:1;color:var(--paper);}
+.strip span{font-size:.76rem;letter-spacing:.06em;color:var(--sage);}
+@media(max-width:720px){.strip .wrap{grid-template-columns:1fr 1fr;row-gap:20px;}}
+
+/* sections */
+section{padding:clamp(64px,9vw,110px) 0;}
+.sechead{max-width:640px;margin-bottom:clamp(30px,4vw,50px);}
+.sechead .mono{color:var(--forest);opacity:.65;display:block;margin-bottom:12px;}
+.sechead h2{font-size:clamp(1.9rem,4.4vw,3.2rem);color:var(--forest);}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;}
+.split .img{aspect-ratio:4/3;background-size:cover;background-position:center;border-radius:4px;box-shadow:0 24px 60px rgba(20,41,33,.18);}
+.split p{margin-bottom:14px;color:rgba(24,36,32,.82);}
+@media(max-width:840px){.split{grid-template-columns:1fr;}}
+
+/* markets */
+.markets{background:var(--mint);}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.mcard{background:var(--paper);border-top:3px solid var(--forest);padding:26px 24px;border-radius:2px;}
+.mcard h3{font-size:1.5rem;color:var(--forest);margin-bottom:8px;}
+.mcard p{font-size:.92rem;color:rgba(24,36,32,.75);}
+@media(max-width:760px){.mgrid{grid-template-columns:1fr;}}
+
+/* products */
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:26px;}
+.size{background:#fff;border:1px solid rgba(30,59,47,.14);border-radius:4px;padding:18px 14px;text-align:center;transition:transform .2s,border-color .2s;}
+.size:hover{transform:translateY(-4px);border-color:var(--forest);}
+.size b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.9rem;color:var(--forest);display:block;line-height:1;}
+.size span{font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.12em;color:rgba(24,36,32,.6);text-transform:uppercase;}
+.uses{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;}
+.use{border:1px solid rgba(30,59,47,.25);border-radius:999px;padding:8px 18px;font-size:.85rem;color:var(--forest);background:rgba(169,199,161,.14);}
+.prodimg{margin-top:44px;aspect-ratio:21/8;background:url('img/cans-rows.jpg') center/cover;border-radius:4px;}
+
+/* quote band */
+.quoteband{position:relative;background:var(--deep) url('img/sheets.jpg') center/cover fixed no-repeat;color:var(--paper);text-align:center;}
+.quoteband::before{content:"";position:absolute;inset:0;background:rgba(20,41,33,.82);}
+.quoteband .wrap{position:relative;z-index:2;max-width:860px;}
+.quoteband blockquote{font-family:'Cormorant Garamond',serif;font-weight:500;font-style:italic;font-size:clamp(1.5rem,3.4vw,2.5rem);line-height:1.3;}
+.quoteband .mono{color:var(--sage);display:block;margin-top:22px;}
+@media(max-width:840px){.quoteband{background-attachment:scroll;}}
+
+/* contact */
+.contact .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,4vw,48px);}
+.ccard{border-top:3px solid var(--forest);background:#fff;border-radius:2px;padding:24px 22px;margin-bottom:14px;}
+.ccard .mono{color:var(--forest);opacity:.6;display:block;margin-bottom:8px;}
+.ccard b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem;color:var(--forest);display:block;margin-bottom:4px;}
+.ccard p, .ccard a{font-size:.95rem;color:rgba(24,36,32,.8);text-decoration:none;}
+.ccard a:hover{color:var(--forest);}
+.map iframe{width:100%;height:100%;min-height:380px;border:1px solid rgba(30,59,47,.2);border-radius:4px;filter:grayscale(.25);}
+@media(max-width:840px){.contact .grid{grid-template-columns:1fr;}}
+
+footer{background:var(--deep);color:var(--sage);padding:30px 0;}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.8rem;}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.rv.on{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none;}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <a class="lockup" href="#top" aria-label="Darwish home">
+    <span class="box"><b>DARWISH</b><span><span class="Le">SINCE 1949</span><span class="La">منذ 1949</span></span></span>
+  </a>
+  <nav>
+    <a href="#about" class="hideS"><span class="Le">The factory</span><span class="La">المصنع</span></a>
+    <a href="#products" class="hideS"><span class="Le">Products</span><span class="La">المنتجات</span></a>
+    <a href="#contact"><span class="Le">Contact</span><span class="La">اتصل بنا</span></a>
+    <button class="langbtn" onclick="dwLang()"><span class="Le">العربية</span><span class="La">English</span></button>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap heroin">
+    <span class="mono"><span class="Le">Successors of Darwish &amp; El-Sayed Moustafa Factory · Alexandria</span><span class="La">مصنع خلفاء درويش والسيد مصطفى · الإسكندرية</span></span>
+    <h1><span class="Le">Passion for <i>metal packaging.</i></span><span class="La">شغف بالتعبئة <i>المعدنية.</i></span></h1>
+    <div class="herorow">
+      <p class="lede"><span class="Le">Industrial tin cans, made in Alexandria since 1949 — for chemicals, food &amp; beverage and petrochemicals. Automatic high-speed lines, one family standard of quality.</span><span class="La">عبوات صفيح صناعية، تُصنع في الإسكندرية منذ 1949 — للكيماويات والأغذية والمشروبات والبتروكيماويات. خطوط أوتوماتيكية عالية السرعة، ومعيار جودة عائلي واحد.</span></p>
+      <a class="cta" href="#products"><span class="Le">Our can range</span><span class="La">تشكيلة العبوات</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>1949</b><span><span class="Le">three generations of tinsmiths</span><span class="La">ثلاثة أجيال من صنايعية الصفيح</span></span></div>
+    <div><b>7</b><span><span class="Le">can formats, 65–165 mm + rectangular</span><span class="La">مقاسات عبوات، 65–165 مم + مستطيلة</span></span></div>
+    <div><b>3</b><span><span class="Le">markets: chemicals · food · petro</span><span class="La">أسواق: كيماويات · أغذية · بترول</span></span></div>
+    <div><b><span class="Le">Alex</span><span class="La">إسكندرية</span></b><span><span class="Le">office &amp; factory — Labban</span><span class="La">الإدارة والمصنع — اللبان</span></span></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap split">
+    <div>
+      <div class="sechead">
+        <span class="mono"><span class="Le">01 — The factory</span><span class="La">01 — المصنع</span></span>
+        <h2><span class="Le">From hand-seamed tins to high-speed lines.</span><span class="La">من الصفيح المدرفل باليد إلى الخطوط عالية السرعة.</span></h2>
+      </div>
+      <p><span class="Le">Successors of Darwish was founded in 1949 to produce industrial tin can packaging, and grew into one of Egypt's leading tin can manufacturers.</span><span class="La">تأسس مصنع خلفاء درويش عام 1949 لإنتاج عبوات الصفيح الصناعية، ونما ليصبح أحد المصانع الرائدة في صناعة عبوات الصفيح في مصر.</span></p>
+      <p><span class="Le">As the market grew, the factory answered: the lines moved from a semi-automatic system to a fully automatic one, with new high-speed machines installed for better, more consistent quality.</span><span class="La">ومع نمو السوق واكب المصنع التطور: انتقلت الخطوط من النظام نصف الأوتوماتيكي إلى الأوتوماتيكي بالكامل، بماكينات جديدة عالية السرعة لجودة أعلى وأكثر ثباتًا.</span></p>
+      <p><span class="Le">State-of-the-art equipment and a deliberate focus on selected dimensions keep the products highly competitive — and support our customers' growth.</span><span class="La">معدات حديثة وتركيز مدروس على مقاسات مختارة يجعلان منتجاتنا شديدة التنافسية — وتدعم نمو عملائنا.</span></p>
+    </div>
+    <div class="img rv" style="background-image:url('img/seamer.jpg')"></div>
+  </div>
+</section>
+
+<section class="markets">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="mono"><span class="Le">02 — Who we serve</span><span class="La">02 — من نخدم</span></span>
+      <h2><span class="Le">Three markets, one can standard.</span><span class="La">ثلاثة أسواق، ومعيار واحد للعبوة.</span></h2>
+    </div>
+    <div class="mgrid">
+      <div class="mcard rv"><h3><span class="Le">Industrial chemicals</span><span class="La">الكيماويات الصناعية</span></h3><p><span class="Le">Thinner, hardener, varnishes and brake fluids — general cans built for solvents.</span><span class="La">التنر والمُصلّب والورنيش وزيوت الفرامل — عبوات عامة مصممة للمذيبات.</span></p></div>
+      <div class="mcard rv"><h3><span class="Le">Food &amp; beverage</span><span class="La">الأغذية والمشروبات</span></h3><p><span class="Le">Tin packaging for the food and beverage industry, produced on automatic lines.</span><span class="La">عبوات صفيح لصناعة الأغذية والمشروبات، تُنتج على خطوط أوتوماتيكية.</span></p></div>
+      <div class="mcard rv"><h3><span class="Le">Petrochemicals</span><span class="La">البتروكيماويات</span></h3><p><span class="Le">Cans for petrochemical products — including paint cans for water-based chemicals.</span><span class="La">عبوات للمنتجات البتروكيماوية — ومنها عبوات الدهانات للكيماويات ذات الأساس المائي.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="mono"><span class="Le">03 — Our products</span><span class="La">03 — منتجاتنا</span></span>
+      <h2><span class="Le">Seven formats, cut to the millimetre.</span><span class="La">سبعة مقاسات، مضبوطة بالمليمتر.</span></h2>
+    </div>
+    <div class="sizes">
+      <div class="size rv"><b>65</b><span><span class="Le">mm dia.</span><span class="La">مم قطر</span></span></div>
+      <div class="size rv"><b>88</b><span><span class="Le">mm dia.</span><span class="La">مم قطر</span></span></div>
+      <div class="size rv"><b>99</b><span><span class="Le">mm dia.</span><span class="La">مم قطر</span></span></div>
+      <div class="size rv"><b>108</b><span><span class="Le">mm dia.</span><span class="La">مم قطر</span></span></div>
+      <div class="size rv"><b>153</b><span><span class="Le">mm dia.</span><span class="La">مم قطر</span></span></div>
+      <div class="size rv"><b>165</b><span><span class="Le">mm dia.</span><span class="La">مم قطر</span></span></div>
+      <div class="size rv"><b>½L·1L</b><span><span class="Le">rectangular</span><span class="La">مستطيلة</span></span></div>
+    </div>
+    <div class="uses">
+      <span class="use"><span class="Le">Thinner</span><span class="La">تنر</span></span>
+      <span class="use"><span class="Le">Hardener</span><span class="La">مُصلّب (هاردنر)</span></span>
+      <span class="use"><span class="Le">Varnishes</span><span class="La">ورنيش</span></span>
+      <span class="use"><span class="Le">Brake fluids</span><span class="La">زيوت فرامل</span></span>
+      <span class="use"><span class="Le">Paint cans</span><span class="La">عبوات دهانات</span></span>
+      <span class="use"><span class="Le">Water-based chemicals</span><span class="La">كيماويات أساس مائي</span></span>
+    </div>
+    <div class="prodimg rv" role="img" aria-label="Rows of Darwish tin cans"></div>
+  </div>
+</section>
+
+<section class="quoteband">
+  <div class="wrap">
+    <blockquote><span class="Le">"Teamwork is the key to strong success — strong ties with our customers, quality among competitors, and a sense of friendship."</span><span class="La">«العمل الجماعي هو مفتاح النجاح — علاقات قوية بعملائنا، وجودة تنافس بها السوق، وروح من الصداقة.»</span></blockquote>
+    <span class="mono"><span class="Le">Our goals &amp; policy — Successors of Darwish</span><span class="La">أهدافنا وسياستنا — خلفاء درويش</span></span>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="mono"><span class="Le">04 — Contact</span><span class="La">04 — اتصل بنا</span></span>
+      <h2><span class="Le">The factory door is open.</span><span class="La">باب المصنع مفتوح.</span></h2>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="ccard rv"><span class="mono"><span class="Le">Office &amp; factory</span><span class="La">الإدارة والمصنع</span></span><b><span class="Le">Labban, Alexandria</span><span class="La">اللبان، الإسكندرية</span></b><p><span class="Le">4 Salama Mousa Street — Labban — Alexandria, Egypt</span><span class="La">4 شارع سلامة موسى — اللبان — الإسكندرية، مصر</span></p></div>
+        <div class="ccard rv"><span class="mono"><span class="Le">Telephone</span><span class="La">تليفون</span></span><b dir="ltr">03 392 9715 · 03 393 4056</b><p><a href="tel:+201223833250" dir="ltr">0122 383 3250</a> · <span class="Le">Fax:</span><span class="La">فاكس:</span> <span dir="ltr">03 393 2527</span></p></div>
+        <div class="ccard rv"><span class="mono"><span class="Le">Registration</span><span class="La">السجل التجاري</span></span><b>R.C. 39231</b><p><span class="Le">Commercial register, Alexandria.</span><span class="La">سجل تجاري، الإسكندرية.</span></p></div>
+      </div>
+      <div class="map rv">
+        <iframe title="Darwish factory location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Salama+Mousa+Street+Labban+Alexandria+Egypt&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>DARWISH</b> — <span class="Le">Successors of Darwish &amp; El-Sayed Moustafa Factory · metal packaging since 1949</span><span class="La">مصنع خلفاء درويش والسيد مصطفى · تعبئة معدنية منذ 1949</span></div>
+    <div><span class="Le">Alexandria, Egypt</span><span class="La">الإسكندرية، مصر</span></div>
+  </div>
+</footer>
+
+<script>
+function dwLang(){
+  var ar=document.documentElement.classList.toggle('dw-ar');
+  try{localStorage.setItem('dw-lang',ar?'ar':'en');}catch(e){}
+  document.documentElement.lang=ar?'ar':'en';
+}
+if(document.documentElement.classList.contains('dw-ar'))document.documentElement.lang='ar';
+(function(){
+  var h=document.getElementById('hd');
+  function s(){h.classList.toggle('solid',window.scrollY>50);}
+  window.addEventListener('scroll',s,{passive:true});s();
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.15});
+    els.forEach(function(e){io.observe(e);});
+  } else els.forEach(function(e){e.classList.add('on');});
+})();
+</script>
+</body>
+</html>
