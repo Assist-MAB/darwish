@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script>try{if(localStorage.getItem('dw-lang')==='ar')document.documentElement.classList.add('dw-ar');}catch(e){}</script>
 <style>
-:root{--forest:#1E3B2F;--deep:#142921;--sage:#A9C7A1;--mint:#DCEAD6;--paper:#F4F6EF;--tin:#B9BFB9;--ink:#182420;--gold:#8FA98A;}
+:root{--forest:#1E3B2F;--deep:#142921;--sage:#A9C7A1;--mint:#DCEAD6;--paper:#F4F6EF;--tin:#B9BFB9;--ink:#182420;}
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
 body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-weight:300;overflow-x:clip;}
@@ -17,6 +17,10 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.05
 a{color:inherit;}
 .wrap{max-width:1140px;margin:0 auto;padding:0 clamp(20px,5vw,48px);}
 .mono{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;}
+/* grain — kills the flat look */
+.grain{position:relative;}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");}
 /* language switch */
 .La{display:none;}
 html.dw-ar .Le{display:none;}
@@ -29,33 +33,61 @@ html.dw-ar h1,html.dw-ar h2,html.dw-ar h3{line-height:1.25;}
 header{position:fixed;inset-inline:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(20px,4vw,44px);transition:background .25s,box-shadow .25s;}
 header.solid{background:rgba(20,41,33,.94);box-shadow:0 1px 0 rgba(255,255,255,.08);}
 .lockup{display:flex;align-items:center;gap:12px;color:var(--mint);text-decoration:none;}
-.lockup .box{border:1.6px solid var(--sage);border-radius:8px;padding:7px 16px 6px;text-align:center;line-height:1;}
+.lockup .box{border:1.6px solid var(--sage);border-radius:8px;padding:7px 16px 6px;text-align:center;line-height:1;transition:background .25s;}
+.lockup:hover .box{background:rgba(169,199,161,.14);}
 .lockup .box b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.15rem;letter-spacing:.34em;display:block;padding-inline-start:.34em;}
 .lockup .box span{font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.3em;color:var(--sage);display:block;margin-top:3px;padding-inline-start:.3em;}
 nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,26px);}
-nav a{color:var(--mint);text-decoration:none;font-size:.82rem;font-weight:400;letter-spacing:.06em;opacity:.85;}
+nav a{color:var(--mint);text-decoration:none;font-size:.82rem;font-weight:400;letter-spacing:.06em;opacity:.85;position:relative;}
+nav a::after{content:"";position:absolute;inset-inline:0;bottom:-4px;height:1px;background:var(--sage);transform:scaleX(0);transform-origin:left;transition:transform .25s;}
+html.dw-ar nav a::after{transform-origin:right;}
 nav a:hover{opacity:1;color:#fff;}
-.langbtn{border:1px solid rgba(220,234,214,.45);background:transparent;color:var(--mint);font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s;}
+nav a:hover::after{transform:scaleX(1);}
+.langbtn{border:1px solid rgba(220,234,214,.45);background:transparent;color:var(--mint);font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,transform .15s;}
 .langbtn:hover{background:var(--mint);color:var(--forest);}
+.langbtn:active{transform:scale(.94);}
 @media(max-width:720px){nav a.hideS{display:none;}}
 
 /* hero */
-.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;background:var(--deep) url('img/hero-line.jpg') center 40%/cover no-repeat;}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,41,33,.55) 0%,rgba(20,41,33,.25) 45%,rgba(20,41,33,.88) 100%);}
-.heroin{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,7vh,80px);color:var(--paper);}
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;background:var(--deep);overflow:hidden;}
+.hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,41,33,.55) 0%,rgba(20,41,33,.22) 45%,rgba(20,41,33,.9) 100%);}
+.heroin{position:relative;z-index:2;width:100%;padding-bottom:clamp(46px,8vh,88px);color:var(--paper);}
 .heroin .mono{color:var(--sage);margin-bottom:16px;display:block;}
-.hero h1{font-size:clamp(2.6rem,7.5vw,5.6rem);color:var(--paper);max-width:14ch;}
+.hero h1{font-size:clamp(2.7rem,8vw,6rem);color:var(--paper);max-width:14ch;}
 .hero h1 i{font-style:italic;color:var(--sage);}
-.herorow{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-top:20px;}
-.hero p.lede{max-width:52ch;font-size:clamp(.98rem,1.4vw,1.12rem);color:rgba(244,246,239,.85);}
-.cta{flex:0 0 auto;display:inline-block;background:var(--mint);color:var(--forest);text-decoration:none;font-weight:500;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;padding:16px 34px;border-radius:2px;transition:background .2s,transform .2s;}
+.herorow{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-top:22px;}
+.hero p.lede{max-width:52ch;font-size:clamp(.98rem,1.4vw,1.12rem);color:rgba(244,246,239,.86);}
+.cta{position:relative;overflow:hidden;flex:0 0 auto;display:inline-block;background:var(--mint);color:var(--forest);text-decoration:none;font-weight:500;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;padding:16px 34px;border-radius:2px;transition:background .2s,transform .2s;}
+.cta::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s ease;}
 .cta:hover{background:#fff;transform:translateY(-2px);}
-.cta:active{transform:scale(.97);}
+.cta:hover::after{left:130%;}
+.cta:active{transform:scale(.96);}
+/* staged hero entrance */
+.h-in{opacity:0;transform:translateY(34px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;}
+.h-in.d1{animation-delay:.15s;}.h-in.d2{animation-delay:.32s;}.h-in.d3{animation-delay:.5s;}
+@keyframes rise{to{opacity:1;transform:none;}}
+/* rotating tin-lid stamp */
+.stamp{position:absolute;z-index:2;top:clamp(86px,13vh,130px);inset-inline-end:clamp(24px,6vw,80px);width:clamp(110px,13vw,160px);opacity:.9;animation:spin 36s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@media(max-width:640px){.stamp{display:none;}}
+.scrollhint{position:absolute;z-index:2;bottom:22px;left:50%;transform:translateX(-50%);width:1px;height:44px;background:linear-gradient(var(--sage),transparent);animation:drip 2.4s ease-in-out infinite;}
+@keyframes drip{0%,100%{opacity:.25;transform:translateX(-50%) scaleY(.55);transform-origin:top;}50%{opacity:1;transform:translateX(-50%) scaleY(1);}}
+
+/* ticker */
+.tick{background:var(--forest);color:var(--mint);overflow:hidden;white-space:nowrap;border-block:1px solid rgba(220,234,214,.14);}
+.tick .in{display:inline-block;padding:13px 0;animation:tickmove 30s linear infinite;}
+html.dw-ar .tick .in{animation-direction:reverse;}
+.tick:hover .in{animation-play-state:paused;}
+.tick span.item{font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;margin:0 26px;}
+.tick em{font-style:normal;color:var(--sage);}
+@keyframes tickmove{to{transform:translateX(-50%);}}
 
 /* fact strip */
-.strip{background:var(--forest);color:var(--mint);}
-.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:26px;padding-bottom:26px;}
-.strip b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.9rem;display:block;line-height:1;color:var(--paper);}
+.strip{background:var(--deep);color:var(--mint);}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:30px;padding-bottom:30px;}
+.strip>.wrap>div{border-inline-start:1px solid rgba(169,199,161,.3);padding-inline-start:16px;}
+.strip b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2rem;display:block;line-height:1;color:var(--paper);}
 .strip span{font-size:.76rem;letter-spacing:.06em;color:var(--sage);}
 @media(max-width:720px){.strip .wrap{grid-template-columns:1fr 1fr;row-gap:20px;}}
 
@@ -64,32 +96,48 @@ section{padding:clamp(64px,9vw,110px) 0;}
 .sechead{max-width:640px;margin-bottom:clamp(30px,4vw,50px);}
 .sechead .mono{color:var(--forest);opacity:.65;display:block;margin-bottom:12px;}
 .sechead h2{font-size:clamp(1.9rem,4.4vw,3.2rem);color:var(--forest);}
+.sechead .rule{display:block;height:2px;width:64px;background:var(--forest);margin-top:18px;transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.7,.2,1) .15s;}
+html.dw-ar .sechead .rule{transform-origin:right;}
+.rv.on .rule{transform:scaleX(1);}
 .split{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;}
-.split .img{aspect-ratio:4/3;background-size:cover;background-position:center;border-radius:4px;box-shadow:0 24px 60px rgba(20,41,33,.18);}
+.split .img{aspect-ratio:4/3;background-size:cover;background-position:center;border-radius:4px;box-shadow:0 24px 60px rgba(20,41,33,.18);will-change:transform;}
 .split p{margin-bottom:14px;color:rgba(24,36,32,.82);}
 @media(max-width:840px){.split{grid-template-columns:1fr;}}
 
-/* markets */
+/* markets — editorial rows */
 .markets{background:var(--mint);}
-.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-.mcard{background:var(--paper);border-top:3px solid var(--forest);padding:26px 24px;border-radius:2px;}
-.mcard h3{font-size:1.5rem;color:var(--forest);margin-bottom:8px;}
-.mcard p{font-size:.92rem;color:rgba(24,36,32,.75);}
-@media(max-width:760px){.mgrid{grid-template-columns:1fr;}}
+.mrow{display:grid;grid-template-columns:80px 1fr 2fr 40px;gap:clamp(14px,3vw,34px);align-items:center;padding:26px 8px;border-top:1px solid rgba(30,59,47,.25);text-decoration:none;transition:background .25s,padding .25s;}
+.mrow:last-child{border-bottom:1px solid rgba(30,59,47,.25);}
+.mrow:hover{background:rgba(244,246,239,.65);padding-inline-start:20px;}
+.mrow .no{font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.2em;color:rgba(30,59,47,.55);}
+.mrow h3{font-size:clamp(1.4rem,2.6vw,2rem);color:var(--forest);}
+.mrow p{font-size:.92rem;color:rgba(24,36,32,.72);}
+.mrow .arr{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--forest);opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .25s;}
+html.dw-ar .mrow .arr{transform:translateX(8px) scaleX(-1);}
+.mrow:hover .arr{opacity:1;transform:translateX(0);}
+html.dw-ar .mrow:hover .arr{transform:translateX(0) scaleX(-1);}
+@media(max-width:720px){.mrow{grid-template-columns:48px 1fr;grid-template-rows:auto auto;}.mrow p{grid-column:2;}.mrow .arr{display:none;}}
 
-/* products */
-.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:26px;}
-.size{background:#fff;border:1px solid rgba(30,59,47,.14);border-radius:4px;padding:18px 14px;text-align:center;transition:transform .2s,border-color .2s;}
-.size:hover{transform:translateY(-4px);border-color:var(--forest);}
-.size b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.9rem;color:var(--forest);display:block;line-height:1;}
-.size span{font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.12em;color:rgba(24,36,32,.6);text-transform:uppercase;}
-.uses{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;}
-.use{border:1px solid rgba(30,59,47,.25);border-radius:999px;padding:8px 18px;font-size:.85rem;color:var(--forest);background:rgba(169,199,161,.14);}
-.prodimg{margin-top:44px;aspect-ratio:21/8;background:url('img/cans-rows.jpg') center/cover;border-radius:4px;}
+/* products — proportional circles */
+.canline{display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,2.6vw,30px);flex-wrap:wrap;margin-top:40px;}
+.can{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.can .disc{--d:100;width:calc(var(--d)*.9px);height:calc(var(--d)*.9px);border:1.6px solid var(--forest);border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 32% 30%,rgba(185,191,185,.5),rgba(244,246,239,0) 60%);transition:background .3s,transform .3s,box-shadow .3s;transform:scale(.6);opacity:0;}
+.rv.on .can .disc{transform:scale(1);opacity:1;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s,background .3s,box-shadow .3s;}
+.can:nth-child(2) .disc{transition-delay:.07s;}.can:nth-child(3) .disc{transition-delay:.14s;}.can:nth-child(4) .disc{transition-delay:.21s;}.can:nth-child(5) .disc{transition-delay:.28s;}.can:nth-child(6) .disc{transition-delay:.35s;}.can:nth-child(7) .disc{transition-delay:.42s;}
+.can .disc:hover{background:var(--sage);transform:scale(1.06)!important;box-shadow:0 14px 30px rgba(30,59,47,.22);}
+.can .disc b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.1rem,2vw,1.7rem);color:var(--forest);}
+.can .disc.rect{border-radius:10px;width:120px;height:86px;}
+.can small{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.14em;color:rgba(24,36,32,.55);text-transform:uppercase;}
+.uses{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+.use{border:1px solid rgba(30,59,47,.25);border-radius:999px;padding:8px 18px;font-size:.85rem;color:var(--forest);background:rgba(169,199,161,.14);transition:background .2s,transform .2s;}
+.use:hover{background:rgba(169,199,161,.4);transform:translateY(-2px);}
+.prodmedia{margin-top:48px;aspect-ratio:21/8;border-radius:4px;overflow:hidden;position:relative;}
+.prodmedia video,.prodmedia .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.prodmedia .fallback{background:url('img/cans-rows.jpg') center/cover;}
 
 /* quote band */
-.quoteband{position:relative;background:var(--deep) url('img/sheets.jpg') center/cover fixed no-repeat;color:var(--paper);text-align:center;}
-.quoteband::before{content:"";position:absolute;inset:0;background:rgba(20,41,33,.82);}
+.quoteband{position:relative;background:var(--deep) url('img/sheets.jpg') center/cover fixed no-repeat;color:var(--paper);text-align:center;overflow:hidden;}
+.quoteband::before{content:"";position:absolute;inset:0;background:rgba(20,41,33,.84);}
 .quoteband .wrap{position:relative;z-index:2;max-width:860px;}
 .quoteband blockquote{font-family:'Cormorant Garamond',serif;font-weight:500;font-style:italic;font-size:clamp(1.5rem,3.4vw,2.5rem);line-height:1.3;}
 .quoteband .mono{color:var(--sage);display:block;margin-top:22px;}
@@ -97,20 +145,28 @@ section{padding:clamp(64px,9vw,110px) 0;}
 
 /* contact */
 .contact .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,4vw,48px);}
-.ccard{border-top:3px solid var(--forest);background:#fff;border-radius:2px;padding:24px 22px;margin-bottom:14px;}
+.ccard{border-top:3px solid var(--forest);background:#fff;border-radius:2px;padding:24px 22px;margin-bottom:14px;transition:transform .25s,box-shadow .25s;}
+.ccard:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(20,41,33,.12);}
 .ccard .mono{color:var(--forest);opacity:.6;display:block;margin-bottom:8px;}
 .ccard b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem;color:var(--forest);display:block;margin-bottom:4px;}
 .ccard p, .ccard a{font-size:.95rem;color:rgba(24,36,32,.8);text-decoration:none;}
 .ccard a:hover{color:var(--forest);}
-.map iframe{width:100%;height:100%;min-height:380px;border:1px solid rgba(30,59,47,.2);border-radius:4px;filter:grayscale(.25);}
+.map iframe{width:100%;height:100%;min-height:380px;border:1px solid rgba(30,59,47,.2);border-radius:4px;filter:grayscale(.4);transition:filter .4s;}
+.map:hover iframe{filter:grayscale(0);}
 @media(max-width:840px){.contact .grid{grid-template-columns:1fr;}}
 
 footer{background:var(--deep);color:var(--sage);padding:30px 0;}
 footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.8rem;}
 
-.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+/* reveal system */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);}
 .rv.on{opacity:1;transform:none;}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none;}}
+.rv.d1{transition-delay:.08s;}.rv.d2{transition-delay:.16s;}.rv.d3{transition-delay:.24s;}
+@media(prefers-reduced-motion:reduce){
+  .rv,.h-in,.can .disc{opacity:1!important;transform:none!important;transition:none!important;animation:none!important;}
+  .stamp,.scrollhint,.tick .in{animation:none!important;}
+  .quoteband{background-attachment:scroll;}
+}
 </style>
 </head>
 <body>
@@ -127,71 +183,91 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
   </nav>
 </header>
 
-<section class="hero" id="top">
+<section class="hero grain" id="top">
+  <video class="hvid" autoplay muted loop playsinline poster="img/hero-line.jpg" aria-hidden="true">
+    <source src="img/hero-loop.mp4" type="video/mp4">
+  </video>
+  <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><path id="dwc" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
+    <circle cx="50" cy="50" r="48.5" fill="none" stroke="#A9C7A1" stroke-width="1"/>
+    <circle cx="50" cy="50" r="26" fill="none" stroke="#A9C7A1" stroke-width=".7"/>
+    <text fill="#DCEAD6" font-size="8.4" font-family="Inter,sans-serif" font-weight="600" letter-spacing="2.4">
+      <textPath href="#dwc">METAL PACKAGING · ALEXANDRIA · SINCE 1949 · </textPath>
+    </text>
+    <g stroke="#DCEAD6" stroke-width="1.4" fill="none">
+      <ellipse cx="50" cy="42" rx="10" ry="3.4"/>
+      <path d="M40 42v14c0 1.9 4.5 3.4 10 3.4s10-1.5 10-3.4V42"/>
+      <path d="M40 47.5c2.6 1.5 17.4 1.5 20 0M40 52.5c2.6 1.5 17.4 1.5 20 0"/>
+    </g>
+  </svg>
   <div class="wrap heroin">
-    <span class="mono"><span class="Le">Successors of Darwish &amp; El-Sayed Moustafa Factory · Alexandria</span><span class="La">مصنع خلفاء درويش والسيد مصطفى · الإسكندرية</span></span>
-    <h1><span class="Le">Passion for <i>metal packaging.</i></span><span class="La">شغف بالتعبئة <i>المعدنية.</i></span></h1>
-    <div class="herorow">
+    <span class="mono h-in d1"><span class="Le">Successors of Darwish &amp; El-Sayed Moustafa Factory · Alexandria</span><span class="La">مصنع خلفاء درويش والسيد مصطفى · الإسكندرية</span></span>
+    <h1 class="h-in d2"><span class="Le">Passion for <i>metal packaging.</i></span><span class="La">شغف بالتعبئة <i>المعدنية.</i></span></h1>
+    <div class="herorow h-in d3">
       <p class="lede"><span class="Le">Industrial tin cans, made in Alexandria since 1949 — for chemicals, food &amp; beverage and petrochemicals. Automatic high-speed lines, one family standard of quality.</span><span class="La">عبوات صفيح صناعية، تُصنع في الإسكندرية منذ 1949 — للكيماويات والأغذية والمشروبات والبتروكيماويات. خطوط أوتوماتيكية عالية السرعة، ومعيار جودة عائلي واحد.</span></p>
       <a class="cta" href="#products"><span class="Le">Our can range</span><span class="La">تشكيلة العبوات</span></a>
     </div>
   </div>
+  <span class="scrollhint" aria-hidden="true"></span>
 </section>
 
-<div class="strip">
+<div class="tick" aria-hidden="true"><div class="in" id="tickIn"><span class="item"><span class="Le">Thinner</span><span class="La">تنر</span> <em>·</em></span><span class="item"><span class="Le">Hardener</span><span class="La">مُصلّب</span> <em>·</em></span><span class="item"><span class="Le">Varnishes</span><span class="La">ورنيش</span> <em>·</em></span><span class="item"><span class="Le">Brake fluids</span><span class="La">زيوت فرامل</span> <em>·</em></span><span class="item"><span class="Le">Paint cans</span><span class="La">عبوات دهانات</span> <em>·</em></span><span class="item"><span class="Le">Water-based chemicals</span><span class="La">كيماويات أساس مائي</span> <em>·</em></span><span class="item"><span class="Le">65–165 mm</span><span class="La">65–165 مم</span> <em>·</em></span><span class="item"><span class="Le">Rectangular ½L &amp; 1L</span><span class="La">مستطيلة ½ ولتر</span> <em>·</em></span></div></div>
+
+<div class="strip grain">
   <div class="wrap">
-    <div><b>1949</b><span><span class="Le">three generations of tinsmiths</span><span class="La">ثلاثة أجيال من صنايعية الصفيح</span></span></div>
-    <div><b>7</b><span><span class="Le">can formats, 65–165 mm + rectangular</span><span class="La">مقاسات عبوات، 65–165 مم + مستطيلة</span></span></div>
-    <div><b>3</b><span><span class="Le">markets: chemicals · food · petro</span><span class="La">أسواق: كيماويات · أغذية · بترول</span></span></div>
-    <div><b><span class="Le">Alex</span><span class="La">إسكندرية</span></b><span><span class="Le">office &amp; factory — Labban</span><span class="La">الإدارة والمصنع — اللبان</span></span></div>
+    <div class="rv"><b>1949</b><span><span class="Le">three generations of tinsmiths</span><span class="La">ثلاثة أجيال من صنايعية الصفيح</span></span></div>
+    <div class="rv d1"><b>7</b><span><span class="Le">can formats, 65–165 mm + rectangular</span><span class="La">مقاسات عبوات، 65–165 مم + مستطيلة</span></span></div>
+    <div class="rv d2"><b>3</b><span><span class="Le">markets: chemicals · food · petro</span><span class="La">أسواق: كيماويات · أغذية · بترول</span></span></div>
+    <div class="rv d3"><b><span class="Le">Alex</span><span class="La">إسكندرية</span></b><span><span class="Le">office &amp; factory — Labban</span><span class="La">الإدارة والمصنع — اللبان</span></span></div>
   </div>
 </div>
 
 <section id="about">
   <div class="wrap split">
-    <div>
-      <div class="sechead">
+    <div class="rv">
+      <div class="sechead rv on">
         <span class="mono"><span class="Le">01 — The factory</span><span class="La">01 — المصنع</span></span>
         <h2><span class="Le">From hand-seamed tins to high-speed lines.</span><span class="La">من الصفيح المدرفل باليد إلى الخطوط عالية السرعة.</span></h2>
+        <span class="rule"></span>
       </div>
       <p><span class="Le">Successors of Darwish was founded in 1949 to produce industrial tin can packaging, and grew into one of Egypt's leading tin can manufacturers.</span><span class="La">تأسس مصنع خلفاء درويش عام 1949 لإنتاج عبوات الصفيح الصناعية، ونما ليصبح أحد المصانع الرائدة في صناعة عبوات الصفيح في مصر.</span></p>
       <p><span class="Le">As the market grew, the factory answered: the lines moved from a semi-automatic system to a fully automatic one, with new high-speed machines installed for better, more consistent quality.</span><span class="La">ومع نمو السوق واكب المصنع التطور: انتقلت الخطوط من النظام نصف الأوتوماتيكي إلى الأوتوماتيكي بالكامل، بماكينات جديدة عالية السرعة لجودة أعلى وأكثر ثباتًا.</span></p>
       <p><span class="Le">State-of-the-art equipment and a deliberate focus on selected dimensions keep the products highly competitive — and support our customers' growth.</span><span class="La">معدات حديثة وتركيز مدروس على مقاسات مختارة يجعلان منتجاتنا شديدة التنافسية — وتدعم نمو عملائنا.</span></p>
     </div>
-    <div class="img rv" style="background-image:url('img/seamer.jpg')"></div>
+    <div class="img rv d1 px" style="background-image:url('img/seamer.jpg')"></div>
   </div>
 </section>
 
 <section class="markets">
   <div class="wrap">
-    <div class="sechead">
+    <div class="sechead rv">
       <span class="mono"><span class="Le">02 — Who we serve</span><span class="La">02 — من نخدم</span></span>
       <h2><span class="Le">Three markets, one can standard.</span><span class="La">ثلاثة أسواق، ومعيار واحد للعبوة.</span></h2>
+      <span class="rule"></span>
     </div>
-    <div class="mgrid">
-      <div class="mcard rv"><h3><span class="Le">Industrial chemicals</span><span class="La">الكيماويات الصناعية</span></h3><p><span class="Le">Thinner, hardener, varnishes and brake fluids — general cans built for solvents.</span><span class="La">التنر والمُصلّب والورنيش وزيوت الفرامل — عبوات عامة مصممة للمذيبات.</span></p></div>
-      <div class="mcard rv"><h3><span class="Le">Food &amp; beverage</span><span class="La">الأغذية والمشروبات</span></h3><p><span class="Le">Tin packaging for the food and beverage industry, produced on automatic lines.</span><span class="La">عبوات صفيح لصناعة الأغذية والمشروبات، تُنتج على خطوط أوتوماتيكية.</span></p></div>
-      <div class="mcard rv"><h3><span class="Le">Petrochemicals</span><span class="La">البتروكيماويات</span></h3><p><span class="Le">Cans for petrochemical products — including paint cans for water-based chemicals.</span><span class="La">عبوات للمنتجات البتروكيماوية — ومنها عبوات الدهانات للكيماويات ذات الأساس المائي.</span></p></div>
-    </div>
+    <div class="mrow rv"><span class="no">01</span><h3><span class="Le">Industrial chemicals</span><span class="La">الكيماويات الصناعية</span></h3><p><span class="Le">Thinner, hardener, varnishes and brake fluids — general cans built for solvents.</span><span class="La">التنر والمُصلّب والورنيش وزيوت الفرامل — عبوات عامة مصممة للمذيبات.</span></p><span class="arr">→</span></div>
+    <div class="mrow rv d1"><span class="no">02</span><h3><span class="Le">Food &amp; beverage</span><span class="La">الأغذية والمشروبات</span></h3><p><span class="Le">Tin packaging for the food and beverage industry, produced on automatic lines.</span><span class="La">عبوات صفيح لصناعة الأغذية والمشروبات، تُنتج على خطوط أوتوماتيكية.</span></p><span class="arr">→</span></div>
+    <div class="mrow rv d2"><span class="no">03</span><h3><span class="Le">Petrochemicals</span><span class="La">البتروكيماويات</span></h3><p><span class="Le">Cans for petrochemical products — including paint cans for water-based chemicals.</span><span class="La">عبوات للمنتجات البتروكيماوية — ومنها عبوات الدهانات للكيماويات ذات الأساس المائي.</span></p><span class="arr">→</span></div>
   </div>
 </section>
 
 <section id="products">
   <div class="wrap">
-    <div class="sechead">
+    <div class="sechead rv">
       <span class="mono"><span class="Le">03 — Our products</span><span class="La">03 — منتجاتنا</span></span>
       <h2><span class="Le">Seven formats, cut to the millimetre.</span><span class="La">سبعة مقاسات، مضبوطة بالمليمتر.</span></h2>
+      <span class="rule"></span>
     </div>
-    <div class="sizes">
-      <div class="size rv"><b>65</b><span><span class="Le">mm dia.</span><span class="La">مم قطر</span></span></div>
-      <div class="size rv"><b>88</b><span><span class="Le">mm dia.</span><span class="La">مم قطر</span></span></div>
-      <div class="size rv"><b>99</b><span><span class="Le">mm dia.</span><span class="La">مم قطر</span></span></div>
-      <div class="size rv"><b>108</b><span><span class="Le">mm dia.</span><span class="La">مم قطر</span></span></div>
-      <div class="size rv"><b>153</b><span><span class="Le">mm dia.</span><span class="La">مم قطر</span></span></div>
-      <div class="size rv"><b>165</b><span><span class="Le">mm dia.</span><span class="La">مم قطر</span></span></div>
-      <div class="size rv"><b>½L·1L</b><span><span class="Le">rectangular</span><span class="La">مستطيلة</span></span></div>
+    <div class="canline rv">
+      <div class="can"><span class="disc" style="--d:65"><b>65</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small></div>
+      <div class="can"><span class="disc" style="--d:88"><b>88</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small></div>
+      <div class="can"><span class="disc" style="--d:99"><b>99</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small></div>
+      <div class="can"><span class="disc" style="--d:108"><b>108</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small></div>
+      <div class="can"><span class="disc" style="--d:153"><b>153</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small></div>
+      <div class="can"><span class="disc" style="--d:165"><b>165</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small></div>
+      <div class="can"><span class="disc rect"><b>½L·1L</b></span><small><span class="Le">rectangular</span><span class="La">مستطيلة</span></small></div>
     </div>
-    <div class="uses">
+    <div class="uses rv d1">
       <span class="use"><span class="Le">Thinner</span><span class="La">تنر</span></span>
       <span class="use"><span class="Le">Hardener</span><span class="La">مُصلّب (هاردنر)</span></span>
       <span class="use"><span class="Le">Varnishes</span><span class="La">ورنيش</span></span>
@@ -199,12 +275,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
       <span class="use"><span class="Le">Paint cans</span><span class="La">عبوات دهانات</span></span>
       <span class="use"><span class="Le">Water-based chemicals</span><span class="La">كيماويات أساس مائي</span></span>
     </div>
-    <div class="prodimg rv" role="img" aria-label="Rows of Darwish tin cans"></div>
+    <div class="prodmedia rv d2">
+      <span class="fallback" aria-hidden="true"></span>
+      <video autoplay muted loop playsinline poster="img/cans-rows.jpg" aria-label="Darwish tin cans">
+        <source src="img/cans-loop.mp4" type="video/mp4">
+      </video>
+    </div>
   </div>
 </section>
 
-<section class="quoteband">
-  <div class="wrap">
+<section class="quoteband grain">
+  <div class="wrap rv">
     <blockquote><span class="Le">"Teamwork is the key to strong success — strong ties with our customers, quality among competitors, and a sense of friendship."</span><span class="La">«العمل الجماعي هو مفتاح النجاح — علاقات قوية بعملائنا، وجودة تنافس بها السوق، وروح من الصداقة.»</span></blockquote>
     <span class="mono"><span class="Le">Our goals &amp; policy — Successors of Darwish</span><span class="La">أهدافنا وسياستنا — خلفاء درويش</span></span>
   </div>
@@ -212,17 +293,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="sechead">
+    <div class="sechead rv">
       <span class="mono"><span class="Le">04 — Contact</span><span class="La">04 — اتصل بنا</span></span>
       <h2><span class="Le">The factory door is open.</span><span class="La">باب المصنع مفتوح.</span></h2>
+      <span class="rule"></span>
     </div>
     <div class="grid">
       <div>
         <div class="ccard rv"><span class="mono"><span class="Le">Office &amp; factory</span><span class="La">الإدارة والمصنع</span></span><b><span class="Le">Labban, Alexandria</span><span class="La">اللبان، الإسكندرية</span></b><p><span class="Le">4 Salama Mousa Street — Labban — Alexandria, Egypt</span><span class="La">4 شارع سلامة موسى — اللبان — الإسكندرية، مصر</span></p></div>
-        <div class="ccard rv"><span class="mono"><span class="Le">Telephone</span><span class="La">تليفون</span></span><b dir="ltr">03 392 9715 · 03 393 4056</b><p><a href="tel:+201223833250" dir="ltr">0122 383 3250</a> · <span class="Le">Fax:</span><span class="La">فاكس:</span> <span dir="ltr">03 393 2527</span></p></div>
-        <div class="ccard rv"><span class="mono"><span class="Le">Registration</span><span class="La">السجل التجاري</span></span><b>R.C. 39231</b><p><span class="Le">Commercial register, Alexandria.</span><span class="La">سجل تجاري، الإسكندرية.</span></p></div>
+        <div class="ccard rv d1"><span class="mono"><span class="Le">Telephone</span><span class="La">تليفون</span></span><b dir="ltr">03 392 9715 · 03 393 4056</b><p><a href="tel:+201223833250" dir="ltr">0122 383 3250</a> · <span class="Le">Fax:</span><span class="La">فاكس:</span> <span dir="ltr">03 393 2527</span></p></div>
+        <div class="ccard rv d2"><span class="mono"><span class="Le">Registration</span><span class="La">السجل التجاري</span></span><b>R.C. 39231</b><p><span class="Le">Commercial register, Alexandria.</span><span class="La">سجل تجاري، الإسكندرية.</span></p></div>
       </div>
-      <div class="map rv">
+      <div class="map rv d1">
         <iframe title="Darwish factory location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
           src="https://www.google.com/maps?q=Salama+Mousa+Street+Labban+Alexandria+Egypt&output=embed"></iframe>
       </div>
@@ -230,7 +312,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
   </div>
 </section>
 
-<footer>
+<footer class="grain">
   <div class="wrap">
     <div><b>DARWISH</b> — <span class="Le">Successors of Darwish &amp; El-Sayed Moustafa Factory · metal packaging since 1949</span><span class="La">مصنع خلفاء درويش والسيد مصطفى · تعبئة معدنية منذ 1949</span></div>
     <div><span class="Le">Alexandria, Egypt</span><span class="La">الإسكندرية، مصر</span></div>
@@ -248,11 +330,29 @@ if(document.documentElement.classList.contains('dw-ar'))document.documentElement
   var h=document.getElementById('hd');
   function s(){h.classList.toggle('solid',window.scrollY>50);}
   window.addEventListener('scroll',s,{passive:true});s();
+  /* seamless ticker: duplicate content once */
+  var t=document.getElementById('tickIn'); t.innerHTML=t.innerHTML+t.innerHTML;
+  /* reveals */
   var els=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.15});
     els.forEach(function(e){io.observe(e);});
   } else els.forEach(function(e){e.classList.add('on');});
+  /* parallax drift on the about image */
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var px=[].slice.call(document.querySelectorAll('.px'));
+  if(px.length&&!reduce){
+    var tick=false;
+    function para(){tick=false;var vh=window.innerHeight;
+      px.forEach(function(el){var r=el.getBoundingClientRect();
+        if(r.bottom<0||r.top>vh)return;
+        var p=(r.top+r.height/2-vh/2)/vh;
+        el.style.transform='translateY('+(p*-22).toFixed(1)+'px)';});}
+    window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(para);}},{passive:true});
+    para();
+  }
+  /* honor reduced motion for videos */
+  if(reduce){[].forEach.call(document.querySelectorAll('video'),function(v){v.removeAttribute('autoplay');v.pause();});}
 })();
 </script>
 </body>
