@@ -135,6 +135,15 @@ html.dw-ar .mrow:hover .arr{transform:translateX(0) scaleX(-1);}
 .prodmedia video,.prodmedia .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 .prodmedia .fallback{background:url('img/cans-rows.jpg') center/cover;}
 
+.can .avail{font-size:.58rem;letter-spacing:.08em;font-weight:600;}
+.can .avail.ok{color:#2e7d4f;}.can .avail.low{color:#b8892f;}.can .avail.out{color:#b04a4a;}
+.orderbox{margin-top:44px;border:2px solid var(--forest);border-radius:6px;padding:clamp(18px,3vw,30px);background:#fff;}
+.orderbox h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--forest);margin-bottom:4px;}
+.ob-sub{font-size:.9rem;color:rgba(24,36,32,.7);margin-bottom:14px;}
+.ob-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:stretch;}
+.ob-in{padding:12px;border:1.5px solid rgba(30,59,47,.35);border-radius:4px;font-size:.9rem;font-family:Inter,sans-serif;background:var(--paper);}
+.orderbox .cta{border:0;cursor:pointer;}
+.ob-msg{margin-top:10px;font-size:.9rem;font-weight:600;min-height:1.2em;}
 /* quote band */
 .quoteband{position:relative;background:var(--deep) url('img/sheets.jpg') center/cover fixed no-repeat;color:var(--paper);text-align:center;overflow:hidden;}
 .quoteband::before{content:"";position:absolute;inset:0;background:rgba(20,41,33,.84);}
@@ -259,13 +268,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
       <span class="rule"></span>
     </div>
     <div class="canline rv">
-      <div class="can"><span class="disc" style="--d:65"><b>65</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small></div>
-      <div class="can"><span class="disc" style="--d:88"><b>88</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small></div>
-      <div class="can"><span class="disc" style="--d:99"><b>99</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small></div>
-      <div class="can"><span class="disc" style="--d:108"><b>108</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small></div>
-      <div class="can"><span class="disc" style="--d:153"><b>153</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small></div>
-      <div class="can"><span class="disc" style="--d:165"><b>165</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small></div>
-      <div class="can"><span class="disc rect"><b>½L·1L</b></span><small><span class="Le">rectangular</span><span class="La">مستطيلة</span></small></div>
+      <div class="can" data-sku="D65"><span class="disc" style="--d:65"><b>65</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small><small class="avail" aria-live="polite">…</small></div>
+      <div class="can" data-sku="D88"><span class="disc" style="--d:88"><b>88</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small><small class="avail" aria-live="polite">…</small></div>
+      <div class="can" data-sku="D99"><span class="disc" style="--d:99"><b>99</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small><small class="avail" aria-live="polite">…</small></div>
+      <div class="can" data-sku="D108"><span class="disc" style="--d:108"><b>108</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small><small class="avail" aria-live="polite">…</small></div>
+      <div class="can" data-sku="D153"><span class="disc" style="--d:153"><b>153</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small><small class="avail" aria-live="polite">…</small></div>
+      <div class="can" data-sku="D165"><span class="disc" style="--d:165"><b>165</b></span><small><span class="Le">mm dia.</span><span class="La">مم قطر</span></small><small class="avail" aria-live="polite">…</small></div>
+      <div class="can" data-sku="RECT"><span class="disc rect"><b>½L·1L</b></span><small><span class="Le">rectangular</span><span class="La">مستطيلة</span></small><small class="avail" aria-live="polite">…</small></div>
     </div>
     <div class="uses rv d1">
       <span class="use"><span class="Le">Thinner</span><span class="La">تنر</span></span>
@@ -274,6 +283,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
       <span class="use"><span class="Le">Brake fluids</span><span class="La">زيوت فرامل</span></span>
       <span class="use"><span class="Le">Paint cans</span><span class="La">عبوات دهانات</span></span>
       <span class="use"><span class="Le">Water-based chemicals</span><span class="La">كيماويات أساس مائي</span></span>
+    </div>
+    
+    <div class="orderbox rv" id="orderbox">
+      <h3><span class="Le">Request an order</span><span class="La">اطلب كمية</span></h3>
+      <p class="ob-sub"><span class="Le">Live availability from the factory — pick a format and we confirm by phone.</span><span class="La">المتاح لحظيًا من المصنع — اختار المقاس وهنأكد معاك تليفونيًا.</span></p>
+      <div class="ob-grid">
+        <select id="obSku" class="ob-in"></select>
+        <input id="obQty" class="ob-in" type="number" min="1" placeholder="الكمية / Qty">
+        <input id="obName" class="ob-in" placeholder="الاسم / Name">
+        <input id="obPhone" class="ob-in" type="tel" placeholder="التليفون / Phone">
+        <input id="obCo" class="ob-in" placeholder="الشركة (اختياري) / Company">
+        <button id="obGo" class="cta" type="button"><span class="Le">Send order</span><span class="La">ابعت الطلب</span></button>
+      </div>
+      <p id="obMsg" class="ob-msg" aria-live="polite"></p>
     </div>
     <div class="prodmedia rv d2">
       <span class="fallback" aria-hidden="true"></span>
@@ -351,6 +374,39 @@ if(document.documentElement.classList.contains('dw-ar'))document.documentElement
     window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(para);}},{passive:true});
     para();
   }
+  /* live inventory + orders (darwish-store) */
+  var API='https://ylqwlgzextuuixnyehux.supabase.co/functions/v1/darwish-store';
+  var AR=document.documentElement.classList.contains('dw-ar');
+  fetch(API).then(function(r){return r.json();}).then(function(d){
+    var bySku={};(d.products||[]).forEach(function(p){bySku[p.sku]=p;});
+    document.querySelectorAll('.can[data-sku]').forEach(function(el){
+      var p=bySku[el.getAttribute('data-sku')],b=el.querySelector('.avail');if(!p||!b)return;
+      var q=Number(p.stock_qty);
+      if(q<=0){b.textContent=AR?'غير متوفر':'out of stock';b.className='avail out';}
+      else if(q<10000){b.textContent=AR?'كمية محدودة':'limited';b.className='avail low';}
+      else{b.textContent=AR?'متوفر':'in stock';b.className='avail ok';}
+    });
+    var sel=document.getElementById('obSku');
+    if(sel)(d.products||[]).forEach(function(p){
+      if(Number(p.stock_qty)<=0)return;
+      var o=document.createElement('option');o.value=p.sku;o.textContent=(AR?p.name_ar:p.name_en)+' — '+p.unit_price+' EGP';sel.appendChild(o);
+    });
+  }).catch(function(){});
+  var go=document.getElementById('obGo');
+  if(go)go.addEventListener('click',function(){
+    var msg=document.getElementById('obMsg');
+    var body={name:document.getElementById('obName').value.trim(),phone:document.getElementById('obPhone').value.trim(),
+      company:document.getElementById('obCo').value.trim(),
+      items:[{sku:document.getElementById('obSku').value,qty:+document.getElementById('obQty').value||0}]};
+    if(!body.name||!body.phone||!body.items[0].qty){msg.textContent=AR?'اكتب الاسم والتليفون والكمية':'Name, phone and quantity are required';msg.style.color='#b04a4a';return;}
+    msg.textContent=AR?'⏳ بيتبعت…':'⏳ sending…';msg.style.color='';
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+     .then(function(r){return r.json();}).then(function(d){
+       if(d.ok){msg.textContent=(AR?'✅ اتبعت! رقم طلبك ':'✅ Sent! Order number ')+d.order_no+(AR?' — هنكلمك نأكد':' — we will call to confirm');msg.style.color='#2e7d4f';}
+       else if(d.error==='insufficient_stock'){msg.textContent=(AR?'⚠️ الكمية أكبر من المتاح: ':'⚠️ More than available: ')+(d.details||[]).join(' · ');msg.style.color='#b8892f';}
+       else{msg.textContent='⚠️ '+(d.error||'error');msg.style.color='#b04a4a';}
+     }).catch(function(){msg.textContent=AR?'⚠️ مشكلة اتصال':'⚠️ connection problem';msg.style.color='#b04a4a';});
+  });
   /* honor reduced motion for videos */
   if(reduce){[].forEach.call(document.querySelectorAll('video'),function(v){v.removeAttribute('autoplay');v.pause();});}
 })();
